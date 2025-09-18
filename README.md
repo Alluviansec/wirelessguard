@@ -48,7 +48,7 @@ This project was developed as a research project for **ZEIT8023 - Network Securi
 
 ## System Architecture
 
-![System Architecture](https://raw.githubusercontent.com/Alluviansec/wirelessguard/refs/heads/main/Architecture_Diagram.png?token=GHSAT0AAAAAADKIKYAPBIPKHXHTRI2W37AW2GLYAFA)
+![System Architecture](https://raw.githubusercontent.com/Alluviansec/wirelessguard/refs/heads/main/example_reports/architecture_diagram.png?token=GHSAT0AAAAAADKIKYAO744WRVHBVNIB3UAS2GLYDYQ)
 
 The system follows a layered architecture:
 
