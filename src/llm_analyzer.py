@@ -5,6 +5,7 @@ Handles communication with Ollama/Qwen for threat analysis
 """
 
 import requests
+import time
 import traceback
 from datetime import datetime
 
@@ -281,7 +282,7 @@ class LLMAnalyzer:
             return f"Research context unavailable due to error: {str(e)}"
     
     def research_mac_oui(self, *mac_addresses):
-        """Research MAC address OUI patterns for legitimate device identification"""
+        """Research MAC address OUI patterns using online lookup with local fallback"""
         try:
             results = []
             
@@ -290,19 +291,90 @@ class LLMAnalyzer:
             for mac in valid_macs:
                 oui = mac.replace(":", "").replace("-", "")[:6].upper()
                 
-                manufacturer_info = self._get_oui_manufacturer(oui)
+                
+                manufacturer_info = self._get_oui_online(mac)
+                
+                
+                if not manufacturer_info:
+                    manufacturer_info = self._get_oui_manufacturer(oui)
+                
                 if manufacturer_info:
                     results.append(f"MAC {mac} ({oui}): {manufacturer_info}")
-                
-                behavior_context = self._get_manufacturer_behavior(oui, mac)
-                if behavior_context:
-                    results.append(behavior_context)
+                    
+                    
+                    behavior_context = self._get_manufacturer_behavior(oui, mac)
+                    if behavior_context:
+                        results.append(behavior_context)
+                else:
+                    results.append(f"MAC {mac} ({oui}): Unknown manufacturer")
             
             return results
             
         except Exception as e:
             print(f"OUI research error: {e}")
             return [f"OUI research failed: {e}"]
+
+    def _get_oui_online(self, mac_address):
+        """Query macvendors.com for OUI information"""
+        try:
+            
+            oui = mac_address.replace(":", "").replace("-", "")[:6]
+            
+            
+            url = f"https://api.macvendors.com/{oui}"
+            response = requests.get(url, timeout=5)
+            time.sleep(0.1)
+            
+            if response.status_code == 200:
+                vendor = response.text.strip()
+                
+                if vendor and vendor != "Not found":
+                    return self._clean_vendor_name(vendor)
+            elif response.status_code == 404:
+                return None  # Not found, will fall back to local lookup
+            else:
+                print(f"MAC vendor lookup returned status {response.status_code}")
+                return None
+                
+        except requests.exceptions.Timeout:
+            print(f"MAC vendor lookup timeout for {mac_address}")
+            return None
+        except requests.exceptions.RequestException as e:
+            print(f"MAC vendor lookup error for {mac_address}: {e}")
+            return None
+        except Exception as e:
+            print(f"Unexpected error in MAC vendor lookup: {e}")
+            return None
+
+    def _clean_vendor_name(self, vendor_name):
+        """Clean up vendor names from the API"""
+        
+        cleanups = [
+            " Inc.", " Corporation", " Corp.", " Ltd.", " Limited", 
+            " Co.", " Company", " Technologies", " Technology"
+        ]
+        
+        cleaned = vendor_name
+        for suffix in cleanups:
+            if cleaned.endswith(suffix):
+                cleaned = cleaned[:-len(suffix)]
+        
+        
+        networking_vendors = {
+            "Alfa Network": "Alfa Network (USB WiFi adapters)",
+            "Realtek": "Realtek (Network interface controllers)",
+            "Intel": "Intel (Wireless network adapters)",
+            "Broadcom": "Broadcom (Network chipsets)",
+            "Qualcomm": "Qualcomm (Wireless chipsets)",
+            "Ralink": "Ralink (USB WiFi adapters)",
+            "MediaTek": "MediaTek (Network chipsets)"
+        }
+        
+        for vendor, description in networking_vendors.items():
+            if vendor.lower() in cleaned.lower():
+                return description
+        
+        return cleaned
     
     def _get_oui_manufacturer(self, oui):
         """Get manufacturer information for OUI"""
@@ -362,7 +434,9 @@ class LLMAnalyzer:
             "78D294": f"Netgear router {mac}: This is likely your main router/gateway device",
             "B827EB": f"Raspberry Pi {mac}: May create setup networks or act as AP for IoT projects",
             "F0F61C": f"Amazon device {mac}: May create setup networks during initial configuration",
-            "B0C090": f"Ring device {mac}: Creates temporary setup networks during installation"
+            "B0C090": f"Ring device {mac}: Creates temporary setup networks during installation",
+            "00C0CA": f"Alfa Network adapter {mac}: USB WiFi adapter commonly used for penetration testing and monitoring.",
+            "00255E": f"Alfa Network adapter {mac}: USB WiFi adapter commonly used for penetration testing and monitoring.",
         }
         
         return behaviors.get(oui, None)

@@ -154,7 +154,7 @@ class LLMAlertAnalyzerApp:
         alert_type = analysis.get('alert_type', '')
         
         high_priority_alerts = [
-            'APSPOOF', 'CRYPTODROP', 'SSIDCANARY', 'DEAUTHFLOOD', 'DISCONFLOOD'
+            'APSPOOF', 'CRYPTODROP', 'SSIDCANARY', 'DEAUTHFLOOD', 'DISCONFLOOD', 'ADVCRYPTCHANGE'
         ]
         
         if alert_type in high_priority_alerts:
