@@ -16,9 +16,9 @@ This project was developed as a research project for **ZEIT8023 - Network Securi
 
 ## Example output
 
-![Discord Alert Example](discord_alert_example.png)
+![Discord Alert Example](/example_reports/discord_alert_example.png)
 
-![HTML Report Example](html_report_example.png)
+![HTML Report Example](/example_reports/html_report_example.png)
 
 ### Limitations and Shortfalls
 
