@@ -1,0 +1,29 @@
+{
+  "kismet": {
+    "url": "http://your-kismet-server:2501",
+    "api_key": "your_kismet_api_key_here",
+    "legitimate_ap_keys": [
+      "your_legitimate_ap_device_key_1",
+      "your_legitimate_ap_device_key_2"
+    ]
+  },
+  "ollama": {
+    "url": "http://your-ollama-server:11434",
+    "model": "qwen2.5:14b-instruct",
+    "temperature": 0.1
+  },
+  "pfsense": {
+    "url": "https://your-pfsense-firewall",
+    "api_key": "your_pfsense_api_key_here",
+    "api_user": "admin",
+    "refresh_interval": 300
+  },
+  "monitoring": {
+    "poll_interval": 30,
+    "baseline_duration": 60
+  },
+  "notifications": {
+    "discord_webhook": "https://discord.com/api/webhooks/your_webhook_url_here",
+    "html_reports": true
+  }
+}
