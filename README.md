@@ -16,9 +16,9 @@ This project was developed as a research project for **ZEIT8023 - Network Securi
 
 ## Example output
 
-![Discord Alert Example](https://raw.githubusercontent.com/Alluviansec/wirelessguard/refs/heads/main/example_reports/discord_alert_example.png)
+![Discord Alert Example](./example_reports/discord_alert_example.png)
 
-![HTML Report Example](https://raw.githubusercontent.com/Alluviansec/wirelessguard/refs/heads/main/example_reports/html_report_example.png)
+![HTML Report Example](./example_reports/html_report_example.png)
 
 ### Limitations and Shortfalls
 
@@ -48,7 +48,7 @@ This project was developed as a research project for **ZEIT8023 - Network Securi
 
 ## System Architecture
 
-![System Architecture](https://raw.githubusercontent.com/Alluviansec/wirelessguard/refs/heads/main/example_reports/architecture_diagram.png)
+![System Architecture](./example_reports/architecture_diagram.png)
 
 The system follows a layered architecture:
 
