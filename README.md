@@ -14,6 +14,12 @@ This project was developed as a research project for **ZEIT8023 - Network Securi
 - **Multi-Channel Notifications**: Discord webhooks and HTML report generation
 - **Evil Twin Detection**: Specialized detection for trusted devices connecting to evil twin access points
 
+## Example output
+
+![Discord Alert Example](discord_alert_example.png)
+
+![HTML Report Example](html_report_example.png)
+
 ### Limitations and Shortfalls
 
 1. **MAC Randomization**: Modern mobile devices using MAC randomization were not recognized when connecting to rogue access points, creating detection blind spots for some of the most vulnerable devices.
